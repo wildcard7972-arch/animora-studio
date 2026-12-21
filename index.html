@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d111a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ANIMORA STUDIO — Mobile 3D Animation Production Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg" />
+  <link rel="stylesheet" href="./css/studio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-nav-toggle" class="btn-icon" aria-label="Open Studio Navigation">☰</button>
+        <div class="brand">
+          <span class="brand-mark">▶</span>
+          <div>
+            <div class="brand-title">ANIMORA STUDIO</div>
+            <div class="brand-sub" id="header-project-name">Loading project...</div>
+          </div>
+        </div>
+      </div>
+      <div class="top-right">
+        <span id="badge-network" class="pill pill-ok">Online</span>
+        <span id="badge-autosave" class="pill pill-muted">Saved</span>
+        <button id="btn-landscape-toggle" class="btn-xs" title="Toggle Landscape Studio Layout">⤢ Studio</button>
+        <button id="btn-install-pwa" class="btn-xs btn-accent hidden">Install App</button>
+      </div>
+    </header>
+
+    <!-- Slide-out 12-Module Navigation Drawer -->
+    <nav id="nav-drawer" class="nav-drawer" aria-label="Main Studio Navigation">
+      <div class="nav-header">
+        <span>PRODUCTION STUDIOS</span>
+        <button id="btn-nav-close" class="btn-icon">✕</button>
+      </div>
+      <div class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="dashboard">1. Dashboard</button>
+        <button class="nav-item" data-view="new-animation">2. New Animation</button>
+        <button class="nav-item" data-view="script-studio">3. AI Script Studio</button>
+        <button class="nav-item" data-view="character-studio">4. Character Studio</button>
+        <button class="nav-item" data-view="scene-studio">5. 3D Scene Studio</button>
+        <button class="nav-item" data-view="animation-editor">6. Animation Editor</button>
+        <button class="nav-item" data-view="camera-studio">7. Camera Studio</button>
+        <button class="nav-item" data-view="lighting-studio">8. Lighting Studio</button>
+        <button class="nav-item" data-view="audio-studio">9. Audio Studio</button>
+        <button class="nav-item" data-view="export-studio">10. Export Studio</button>
+        <button class="nav-item" data-view="project-library">11. Project Library</button>
+        <button class="nav-item" data-view="settings">12. Settings</button>
+      </div>
+    </nav>
+    <div id="nav-backdrop" class="nav-backdrop hidden"></div>
+
+    <!-- Main Workspace: 3D Viewport + Active Studio Panel -->
+    <main class="workspace">
+      <!-- Live 3D Viewport -->
+      <section class="viewport-pane" id="viewport-pane">
+        <canvas id="viewport-canvas"></canvas>
+        <div class="viewport-hud-top">
+          <span id="hud-shot-badge" class="hud-chip">No Shot Selected</span>
+          <div class="hud-actions">
+            <button id="btn-cam-mode" class="hud-btn" title="Toggle Orbit / Shot Camera">🎥 Shot Cam</button>
+            <button id="btn-collapse-viewport" class="hud-btn" title="Minimize/Expand Viewport">▾</button>
+          </div>
+        </div>
+        <div id="hud-subtitle" class="viewport-subtitle hidden"></div>
+      </section>
+
+      <!-- Active Studio Panel -->
+      <section class="studio-pane" id="studio-pane"></section>
+    </main>
+
+    <!-- Bottom Multi-Track Timeline -->
+    <footer class="timeline-pane" id="timeline-pane"></footer>
+  </div>
+
+  <div id="toast-container"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
