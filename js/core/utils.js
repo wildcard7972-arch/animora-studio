@@ -53,6 +53,21 @@ export function debounce(fn, wait = 400) {
 }
 
 export function downloadBlob(blob, filename) {
+  if (typeof window !== 'undefined' && window.AndroidBridge && typeof window.AndroidBridge.saveBase64File === 'function') {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = String(reader.result || '').split(',')[1] || '';
+      const ok = window.AndroidBridge.saveBase64File(filename, blob.type || 'application/octet-stream', base64);
+      if (ok) {
+        showToast(`Saved to Downloads/ANIMORA_STUDIO/${filename}`, 'success', 4000);
+      } else {
+        showToast(`Failed to save ${filename}`, 'error');
+      }
+    };
+    reader.readAsDataURL(blob);
+    return;
+  }
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

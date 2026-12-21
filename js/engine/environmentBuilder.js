@@ -135,27 +135,47 @@ export class EnvironmentBuilder {
   _buildStreetlight(x, z, flicker = false) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
-    const poleMat = new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.6, roughness: 0.4 });
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 4.4, 8), poleMat);
+    const poleMat = new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.65, roughness: 0.35 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.095, 4.4, 12), poleMat);
     pole.position.y = 2.2;
     pole.castShadow = true;
     g.add(pole);
 
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.07, 0.07), poleMat);
-    arm.position.set(x < 0 ? 0.4 : -0.4, 4.35, 0);
+    const dir = x < 0 ? 1 : -1;
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.85, 4, 8), poleMat);
+    arm.rotation.z = Math.PI / 2;
+    arm.position.set(dir * 0.42, 4.35, 0);
     g.add(arm);
 
-    const bulbMat = new THREE.MeshBasicMaterial({ color: '#ffcf70' });
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), bulbMat);
-    bulb.position.set(x < 0 ? 0.8 : -0.8, 4.25, 0);
+    const hood = new THREE.Mesh(
+      new THREE.ConeGeometry(0.24, 0.16, 14, 1, true),
+      poleMat
+    );
+    hood.position.set(dir * 0.82, 4.32, 0);
+    g.add(hood);
+
+    const bulbMat = new THREE.MeshBasicMaterial({ color: '#ffd584' });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), bulbMat);
+    bulb.position.set(dir * 0.82, 4.24, 0);
     g.add(bulb);
 
-    const light = new THREE.PointLight('#ffb74d', 3.2, 14, 1.6);
+    const coneMat = new THREE.MeshBasicMaterial({
+      color: '#ffb74d',
+      transparent: true,
+      opacity: 0.075,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const beamCone = new THREE.Mesh(new THREE.ConeGeometry(1.7, 4.2, 18, 1, true), coneMat);
+    beamCone.position.set(dir * 0.82, 2.15, 0);
+    g.add(beamCone);
+
+    const light = new THREE.PointLight('#ffb74d', 3.4, 15, 1.5);
     light.position.copy(bulb.position);
     g.add(light);
 
     if (flicker) {
-      this.flickerLights.push({ light, bulbMat, baseIntensity: 3.2 });
+      this.flickerLights.push({ light, bulbMat, baseIntensity: 3.4 });
     }
     this.envGroup.add(g);
   }

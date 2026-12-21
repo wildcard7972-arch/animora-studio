@@ -173,32 +173,23 @@ function generateEpisodeFromScript(scriptText, { silent = false } = {}) {
 }
 
 function wireShellControls() {
-  const drawer = document.getElementById('nav-drawer');
-  const backdrop = document.getElementById('nav-backdrop');
-  const openNav = () => { drawer.classList.add('open'); backdrop.classList.remove('hidden'); };
-  const closeNav = () => { drawer.classList.remove('open'); backdrop.classList.add('hidden'); };
+  const rail = document.getElementById('nav-drawer');
 
-  document.getElementById('btn-nav-toggle')?.addEventListener('click', openNav);
-  document.getElementById('btn-nav-close')?.addEventListener('click', closeNav);
-  backdrop?.addEventListener('click', closeNav);
+  document.getElementById('btn-nav-toggle')?.addEventListener('click', () => {
+    rail?.classList.toggle('collapsed');
+    setTimeout(() => viewport?.resize(), 120);
+  });
 
   document.querySelectorAll('.nav-item').forEach((btn) => {
     btn.addEventListener('click', () => {
       store.setView(btn.dataset.view);
-      closeNav();
     });
   });
 
-  document.getElementById('btn-landscape-toggle')?.addEventListener('click', () => {
+  document.getElementById('btn-landscape-toggle')?.addEventListener('click', (e) => {
     const shell = document.getElementById('app-shell');
-    shell.classList.toggle('landscape');
-    setTimeout(() => viewport?.resize(), 120);
-  });
-
-  document.getElementById('btn-collapse-viewport')?.addEventListener('click', (e) => {
-    const vp = document.getElementById('viewport-pane');
-    vp.classList.toggle('collapsed');
-    e.currentTarget.textContent = vp.classList.contains('collapsed') ? '▴' : '▾';
+    shell.classList.toggle('fullscreen-vp');
+    e.currentTarget.textContent = shell.classList.contains('fullscreen-vp') ? '⤢ Exit Full' : '⛶ Fullscreen';
     setTimeout(() => viewport?.resize(), 120);
   });
 
@@ -206,14 +197,6 @@ function wireShellControls() {
     if (!viewport) return;
     viewport.manualCameraOverride = !viewport.manualCameraOverride;
     e.currentTarget.textContent = viewport.manualCameraOverride ? '🖐 Orbit Free' : '🎥 Shot Cam';
-  });
-
-  document.getElementById('btn-install-pwa')?.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    document.getElementById('btn-install-pwa')?.classList.add('hidden');
   });
 
   window.addEventListener('resize', () => viewport?.resize());
